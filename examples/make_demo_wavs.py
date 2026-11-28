@@ -80,7 +80,14 @@ def main() -> None:
     (out / "spec.json").write_text(
         json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"已生成 {out}/ ：original.wav, pickup_1.wav, pickup_2.wav, spec.json")
+
+    # 第二种剪法：第 3 句强制用原录（其余不变）。两份 spec 各出一个任务后，
+    # 可在 /abx/sessions 用 sentence_index=3 开场，比较两种剪法的第 3 句。
+    spec_alt = dict(spec, sentence_constraints=[{"sentence": 3, "version": "original"}])
+    (out / "spec_alt.json").write_text(
+        json.dumps(spec_alt, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"已生成 {out}/ ：original.wav, pickup_1.wav, pickup_2.wav, spec.json, spec_alt.json")
 
 
 if __name__ == "__main__":

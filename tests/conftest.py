@@ -10,6 +10,7 @@ import pytest
 
 # 必须在导入 app 之前指定任务目录，避免污染仓库
 os.environ.setdefault("JOB_DIR", tempfile.mkdtemp(prefix="splicer-test-jobs-"))
+os.environ.setdefault("ABX_DIR", tempfile.mkdtemp(prefix="splicer-test-abx-"))
 
 from fastapi.testclient import TestClient  # noqa: E402
 

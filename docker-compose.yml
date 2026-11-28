@@ -6,6 +6,7 @@ services:
       - "8000:8000"
     environment:
       JOB_DIR: /data/jobs
+      ABX_DIR: /data/abx
     volumes:
       - splicer-data:/data
     restart: unless-stopped
