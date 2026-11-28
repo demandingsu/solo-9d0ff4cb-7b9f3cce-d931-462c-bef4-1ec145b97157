@@ -1,0 +1,14 @@
+services:
+  splicer:
+    build: .
+    image: radio-splicer:latest
+    ports:
+      - "8000:8000"
+    environment:
+      JOB_DIR: /data/jobs
+    volumes:
+      - splicer-data:/data
+    restart: unless-stopped
+
+volumes:
+  splicer-data:
